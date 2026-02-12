@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Khezyl ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            background: #ffe6e6;
+            padding-top: 80px;
+            overflow: hidden;
+            position: relative;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 2em;
+        }
+        .btn-container {
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        button {
+            border: none;
+            padding: 15px 32px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff3366;
+            animation: float 4s linear infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hey Khezyl, will you be my Valentine? ❤️</h1>
+
+    <div class="btn-container">
+        <button id="yesBtn" onclick="accepted()">Yes</button>
+        <button id="noBtn" onclick="makeYesBigger()">No</button>
+    </div>
+
+    <!-- Background music -->
+    <audio id="music" autoplay loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let fontSize = 16;
+        let padding = 15;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const body = document.body;
+
+        // Make No button dodge and Yes grow
+        function makeYesBigger() {
+            fontSize += 20;
+            padding += 5;
+            yesBtn.style.fontSize = fontSize + "px";
+            yesBtn.style.padding = padding + "px";
+
+            // Move No button randomly
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+
+            // Random No button text
+            const noQuotes = ["Are you sure?", "Khezyl pls 😭", "Try the green one!", "Wrong button!", "Think again!"];
+            noBtn.innerText = noQuotes[Math.floor(Math.random() * noQuotes.length)];
+
+            createHeart(); // floating heart when she clicks No
+        }
+
+        function accepted() {
+            body.innerHTML = "<h1>Yay! See you on the 14th, Khezyl! 🥰</h1><div style='font-size: 60px;'>🌹</div>";
+        }
+
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+            body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Also make hearts float constantly
+        setInterval(createHeart, 500);
+
+        // Make Yes button slightly move when hovering near No button
+        noBtn.addEventListener('mouseenter', () => {
+            yesBtn.style.transform = "scale(1.2)";
+        });
+        noBtn.addEventListener('mouseleave', () => {
+            yesBtn.style.transform = "scale(1)";
+        });
+    </script>
+</body>
+</html>
